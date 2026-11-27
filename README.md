@@ -1,97 +1,51 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Trading App Lab
 
-# Getting Started
+A React Native and TypeScript learning lab for understanding how trading applications work on Android and iOS. The project will use Alpaca as its API provider and serve as a practical environment for developing mobile engineering skills throughout the full application lifecycle.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Project goals
 
-## Step 1: Start Metro
+The following are learning goals and planned architectural choices. They do not describe completed capabilities.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Mobile architecture and lifecycle:** Design and implement Android and iOS applications, covering development, testing, debugging, builds, release preparation, and maintenance.
+- **React Native fundamentals:** Understand core principles, component composition, React's virtual tree and reconciliation, and how rendering translates to native UI.
+- **JavaScript and TypeScript:** Strengthen knowledge of types, asynchronous programming, promises, async/await, ES6 and ES10 language features, and JSX.
+- **Mobile libraries:** Gain practical experience with networking, asynchronous workflows, image loading, and other common mobile application needs.
+- **Application structure:** Practice code reuse, state management, and routing architecture within React Native.
+- **Consistent design:** Build a shared design system with Shopify Restyle so screens across all features follow the same visual standards.
+- **Performance:** Learn to profile and optimize rendering, manage memory, and reduce startup and data-loading times.
+- **Trading workflows:** Explore capabilities such as market data, portfolio tracking, and order management through the planned Alpaca integration.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Planned architecture
 
-```sh
-# Using npm
-npm start
+The application will combine **Clean Architecture** with **feature-based code organization**. Feature-based organization groups related capabilities together; Clean Architecture defines responsibilities and dependency boundaries within those features.
 
-# OR using Yarn
-yarn start
-```
+Each feature will separate:
 
-## Step 2: Build and run your app
+- **Domain:** Application-owned models, business rules, use cases, and repository interfaces, independent of React Native and Alpaca.
+- **Data:** API access, Alpaca request and response DTOs, mappers, and repository implementations that fulfill domain interfaces.
+- **Presentation:** Screens, reusable UI components, hooks, and state management that expose use cases to the user.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Domain logic will remain independent of presentation and data implementations. Dependencies will be connected at the application composition boundary. Shared code will be extracted when it is useful across features.
 
-### Android
+### Alpaca DTOs and mapping
 
-```sh
-# Using npm
-npm run android
+Alpaca payloads will be represented by explicit **Data Transfer Objects (DTOs)** in the data layer. Mappers will convert response DTOs into domain models and convert application input into request DTOs where needed.
 
-# OR using Yarn
-yarn android
-```
+This boundary will keep API-specific field names and response formats out of business logic and UI components, while providing a dedicated place to validate and normalize external data.
 
-### iOS
+### Planned authentication
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+The application will use **OAuth 2.0 Authorization Code Flow with PKCE (Proof Key for Code Exchange)** as its authentication and authorization approach on Android and iOS. This flow is a planned implementation goal.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Shared design system with Shopify Restyle
 
-```sh
-bundle install
-```
+The application will use **Shopify Restyle** as the foundation for consistent styling across Android and iOS. The design system will include:
 
-Then, and every time you update your native dependencies, run:
+- A central theme defining design tokens for colors, spacing, typography, border radii, and other shared visual values.
+- Reusable UI components such as text, buttons, inputs, and cards built around the shared theme.
+- Defined component variants and states to keep appearance and behavior consistent across screens.
+- Screens composed from shared tokens and components to preserve the application's design as new features are added.
 
-```sh
-bundle exec pod install
-```
+The theme and reusable UI components will live in a shared presentation area accessible to all features. Feature-specific UI will remain within its feature and follow the same design system. Domain and data layers will remain independent of styling.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Shopify Restyle is a planned choice; the theme and component library have not yet been implemented. Networking, state management, navigation, and image-loading libraries will be selected as the corresponding features are developed.
