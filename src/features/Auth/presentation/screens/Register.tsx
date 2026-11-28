@@ -1,12 +1,7 @@
-import { Box, Text } from '@shared/ui';
-import React from 'react';
+import { RegisterUserContainer } from '@features/Auth/presentation/containers/RegisterUserContainer';
 
 const RegisterScreen = () => {
-  return (
-    <Box>
-      <Text>REgister user</Text>
-    </Box>
-  );
+  return <RegisterUserContainer />;
 };
 
 export default RegisterScreen;

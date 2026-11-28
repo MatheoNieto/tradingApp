@@ -4,9 +4,10 @@ import type { LoginValues } from '@features/Auth/presentation/schemas/loginSchem
 
 type LoginFormProps = {
   onSubmit: () => void;
+  onRegister: () => void;
 };
 
-export const LoginForm = ({ onSubmit }: LoginFormProps) => (
+export const LoginForm = ({ onSubmit, onRegister }: LoginFormProps) => (
   <Box
     flexGrow={1}
     backgroundColor="background"
@@ -39,5 +40,8 @@ export const LoginForm = ({ onSubmit }: LoginFormProps) => (
       onSubmitEditing={() => KeyboardController.dismiss()}
     />
     <Button onPress={onSubmit}>Log in</Button>
+    <Button variant="outline" onPress={onRegister}>
+      Create account
+    </Button>
   </Box>
 );
