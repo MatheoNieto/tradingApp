@@ -19,6 +19,14 @@ The following are learning goals and planned architectural choices. They do not 
 
 The application will combine **Clean Architecture** with **feature-based code organization**. Feature-based organization groups related capabilities together; Clean Architecture defines responsibilities and dependency boundaries within those features.
 
+The dependency direction between application areas is:
+
+```text
+app → features → shared
+```
+
+The application composes features and connects their dependencies. Features use shared building blocks. Shared code does not import features or application composition code, and features do not import the application layer.
+
 Each feature will separate:
 
 - **Domain:** Application-owned models, business rules, use cases, and repository interfaces, independent of React Native and Alpaca.
@@ -37,6 +45,36 @@ This boundary will keep API-specific field names and response formats out of bus
 
 The application will use **OAuth 2.0 Authorization Code Flow with PKCE (Proof Key for Code Exchange)** as its authentication and authorization approach on Android and iOS. This flow is a planned implementation goal.
 
+### Planned navigation and feature ownership
+
+Navigation will use **React Navigation's static API**. The application layer will compose feature routes and apply authentication guards:
+
+- **Public group:** Login and Register only, available when signed out.
+- **Private group:** A bottom tab navigator with Market, Orders, and Portfolio, available when signed in.
+- **Session restoration:** A loading view will appear before navigation mounts while authentication state is being restored.
+
+Authentication hooks will read session status from a presentation provider. When that status changes, the root navigator will conditionally expose the appropriate group and remove the previous group's navigation history. The navigator will consume authentication state without importing the Auth0 SDK directly.
+
+The planned structure is:
+
+```text
+src/
+  app/navigation/
+    RootNavigator.tsx
+    PrivateTabs.tsx
+  features/
+    Auth/presentation/navigation/routes.ts
+    Market/presentation/navigation/routes.ts
+    Orders/presentation/navigation/routes.ts
+    Portfolio/presentation/navigation/routes.ts
+```
+
+Each feature will own its screen route definitions and screen-specific options under `presentation/navigation`. The root navigator and bottom tab composition will live in `app/navigation` because they determine which features the application includes and how users access them. A feature will gain its own nested navigator only when it needs independent navigation history or behavior.
+
+At the composition level, dependencies will flow from **app to features to shared**. Shared code will remain independent of feature implementations. Reusable navigation UI, such as headers and tab icons, may live in `shared/ui`; the root navigator will not. Domain and data layers will remain independent of navigation.
+
+Presentation code will be split into containers, focused UI components, and hooks. Containers will coordinate screens, while hooks will connect to domain use cases and use TanStack Query for server state. Presentation will not import concrete data-layer implementations.
+
 ### Shared design system with Shopify Restyle
 
 The application will use **Shopify Restyle** as the foundation for consistent styling across Android and iOS. The design system will include:
@@ -48,4 +86,4 @@ The application will use **Shopify Restyle** as the foundation for consistent st
 
 The theme and reusable UI components will live in a shared presentation area accessible to all features. Feature-specific UI will remain within its feature and follow the same design system. Domain and data layers will remain independent of styling.
 
-Shopify Restyle is a planned choice; the theme and component library have not yet been implemented. Networking, state management, navigation, and image-loading libraries will be selected as the corresponding features are developed.
+Shopify Restyle is a planned choice; the theme and component library have not yet been implemented. Additional library choices will be documented as the corresponding features are developed.

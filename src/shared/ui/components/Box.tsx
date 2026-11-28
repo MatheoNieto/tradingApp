@@ -6,7 +6,7 @@ import {
   type BoxProps as RestyleBoxProps,
 } from '@shopify/restyle';
 import type { ViewProps } from 'react-native';
-import type { Theme } from '../theme/theme';
+import type { Theme } from '@shared/ui/theme/theme';
 
 export type BoxProps = RestyleBoxProps<Theme> &
   Omit<ViewProps, keyof RestyleBoxProps<Theme>> &

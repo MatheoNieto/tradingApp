@@ -1,11 +1,11 @@
 import axios, { type AxiosInstance } from 'axios';
-import { HttpError } from './HttpError';
+import { HttpError } from '@shared/infrastructure/http/HttpError';
 import type {
   HttpClientConfig,
   HttpRequest,
   HttpRequestOptions,
   HttpResponse,
-} from './HttpRequest';
+} from '@shared/infrastructure/http/HttpRequest';
 
 export class AxiosHttpRequest implements HttpRequest {
   private readonly client: AxiosInstance;

@@ -5,7 +5,9 @@
   "compilerOptions": {
     "paths": {
       "@assets/*": ["./assets/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@shared/*": ["./src/shared/*"],
+      "@features/*": ["./src/features/*"],
+      "@app/*": ["./src/app/*"]
     }
   }
 }

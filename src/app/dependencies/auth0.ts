@@ -1,5 +1,5 @@
 import Auth0 from 'react-native-auth0';
-import { auth0Config } from '../config/auth0';
+import { auth0Config } from '@app/config/auth0';
 
 // Share this SDK instance with the future authentication data adapter.
 // webAuth.authorize uses the native SDK's Authorization Code Flow with PKCE.

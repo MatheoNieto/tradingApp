@@ -1,10 +1,10 @@
-export { AxiosHttpRequest } from './AxiosHttpRequest';
-export { HttpError } from './HttpError';
-export type { HttpErrorKind } from './HttpError';
+export { AxiosHttpRequest } from '@shared/infrastructure/http/AxiosHttpRequest';
+export { HttpError } from '@shared/infrastructure/http/HttpError';
+export type { HttpErrorKind } from '@shared/infrastructure/http/HttpError';
 export type {
   HttpClientConfig,
   HttpMethod,
   HttpRequest,
   HttpRequestOptions,
   HttpResponse,
-} from './HttpRequest';
+} from '@shared/infrastructure/http/HttpRequest';

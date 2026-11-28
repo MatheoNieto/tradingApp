@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
-import { Box, Text, theme } from '../src/shared/ui';
+import { Box, Text, theme } from '@shared/ui';
 
 let renderer: ReactTestRenderer.ReactTestRenderer;
 const originalWindow = Dimensions.get('window');

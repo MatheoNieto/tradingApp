@@ -7,8 +7,8 @@ import {
   type TextProps as NativeTextProps,
   type TextStyle,
 } from 'react-native';
-import type { Theme } from '../theme/theme';
-import { getFontFamily, getFontWeight } from '../theme/typography';
+import type { Theme } from '@shared/ui/theme/theme';
+import { getFontFamily, getFontWeight } from '@shared/ui/theme/typography';
 
 const SpaceGroteskText = forwardRef<
   ComponentRef<typeof NativeText>,

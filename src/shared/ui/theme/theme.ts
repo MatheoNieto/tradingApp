@@ -1,8 +1,12 @@
 import { createTheme } from '@shopify/restyle';
-import { breakpoints } from './breakpoints';
-import { palette } from './palette';
-import { spacing } from './spacing';
-import { fontFamilies, fontSizes, lineHeights } from './typography';
+import { breakpoints } from '@shared/ui/theme/breakpoints';
+import { palette } from '@shared/ui/theme/palette';
+import { spacing } from '@shared/ui/theme/spacing';
+import {
+  fontFamilies,
+  fontSizes,
+  lineHeights,
+} from '@shared/ui/theme/typography';
 
 export const theme = createTheme({
   colors: {
