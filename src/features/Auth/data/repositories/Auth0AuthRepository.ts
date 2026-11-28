@@ -23,7 +23,7 @@ export class Auth0AuthRepository implements AuthRepository {
 
   async signIn(mode: SignInMode = 'login'): Promise<void> {
     const credentials = await this.client.webAuth.authorize({
-      scope: 'openid profile email',
+      scope: 'openid profile email offline_access',
       additionalParameters: mode === 'signup' ? { screen_hint: 'signup' } : {},
     });
     await this.client.credentialsManager.saveCredentials(credentials);
