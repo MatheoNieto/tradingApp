@@ -1,12 +1,7 @@
-import { Box, Text } from '@shared/ui';
-import React from 'react';
+import { LoginContainer } from '@features/Auth/presentation/containers/LoginContainer';
 
 const LoginScreen = () => {
-  return (
-    <Box>
-      <Text>Hello user</Text>
-    </Box>
-  );
+  return <LoginContainer />;
 };
 
 export default LoginScreen;
