@@ -1,4 +1,5 @@
 import { Box, Button, FormInput, Text } from '@shared/ui';
+import { KeyboardController } from 'react-native-keyboard-controller';
 import type { LoginValues } from '@features/Auth/presentation/schemas/loginSchema';
 
 type LoginFormProps = {
@@ -7,7 +8,7 @@ type LoginFormProps = {
 
 export const LoginForm = ({ onSubmit }: LoginFormProps) => (
   <Box
-    flex={1}
+    flexGrow={1}
     backgroundColor="background"
     padding="lg"
     justifyContent="center"
@@ -22,6 +23,9 @@ export const LoginForm = ({ onSubmit }: LoginFormProps) => (
       autoCapitalize="none"
       autoCorrect={false}
       autoComplete="email"
+      returnKeyType="next"
+      submitBehavior="submit"
+      onSubmitEditing={() => KeyboardController.setFocusTo('next')}
     />
     <FormInput<LoginValues>
       name="password"
@@ -32,7 +36,7 @@ export const LoginForm = ({ onSubmit }: LoginFormProps) => (
       autoCorrect={false}
       autoComplete="current-password"
       returnKeyType="done"
-      onSubmitEditing={onSubmit}
+      onSubmitEditing={() => KeyboardController.dismiss()}
     />
     <Button onPress={onSubmit}>Log in</Button>
   </Box>

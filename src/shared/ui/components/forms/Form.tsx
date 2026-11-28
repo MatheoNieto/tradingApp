@@ -1,4 +1,10 @@
 import type { ReactNode } from 'react';
+import { StyleSheet } from 'react-native';
+import {
+  KeyboardAwareScrollView,
+  KeyboardToolbar,
+} from 'react-native-keyboard-controller';
+import { Box } from '@shared/ui/components/Box';
 import {
   FormProvider,
   get,
@@ -46,7 +52,23 @@ export function Form<
 
   return (
     <FormProvider {...methods}>
-      {children({ submit: methods.handleSubmit(onSubmit) })}
+      <Box flex={1}>
+        <KeyboardAwareScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          bottomOffset={62}
+          extraKeyboardSpace={42}
+        >
+          {children({ submit: methods.handleSubmit(onSubmit) })}
+        </KeyboardAwareScrollView>
+        <KeyboardToolbar />
+      </Box>
     </FormProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  scroll: { flex: 1 },
+  content: { flexGrow: 1 },
+});
