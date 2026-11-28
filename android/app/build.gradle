@@ -2,6 +2,22 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+// react-native-dotenv configures JavaScript; Gradle needs the callback host too.
+def auth0Domain = providers.exec {
+    workingDir rootProject.projectDir.parentFile
+    commandLine "node", "-e", '''
+        const fs = require('fs');
+        const env = fs.existsSync('.env')
+            ? require('dotenv').parse(fs.readFileSync('.env'))
+            : {};
+        const domain = process.env.DOMAIN_AUTH0 || env.DOMAIN_AUTH0;
+        if (!domain || !/^[a-z0-9.-]+$/.test(domain)) {
+            throw new Error('DOMAIN_AUTH0 must be an Auth0 hostname');
+        }
+        process.stdout.write(domain);
+    '''
+}.standardOutput.asText.get().trim()
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -80,6 +96,10 @@ android {
     namespace "com.tradingapp"
     defaultConfig {
         applicationId "com.tradingapp"
+        manifestPlaceholders += [
+            auth0Domain: auth0Domain,
+            auth0Scheme: "${applicationId}.auth0"
+        ]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
