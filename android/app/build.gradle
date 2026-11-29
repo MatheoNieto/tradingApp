@@ -93,9 +93,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.tradingapp"
+    namespace "com.matheonieto.tradinglab"
     defaultConfig {
-        applicationId "com.tradingapp"
+        applicationId "com.matheonieto.tradinglab"
         manifestPlaceholders += [
             auth0Domain: auth0Domain,
             auth0Scheme: "${applicationId}.auth0"
