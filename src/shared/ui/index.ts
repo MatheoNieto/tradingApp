@@ -2,6 +2,8 @@ export { Box } from '@shared/ui/components/Box';
 export type { BoxProps } from '@shared/ui/components/Box';
 export { Text } from '@shared/ui/components/Text';
 export type { TextProps } from '@shared/ui/components/Text';
+export { Icon } from '@shared/ui/components/Icon';
+export type { IconProps } from '@shared/ui/components/Icon';
 export { Input } from '@shared/ui/components/Input';
 export type { InputProps } from '@shared/ui/components/Input';
 export { Button } from '@shared/ui/components/Button';
