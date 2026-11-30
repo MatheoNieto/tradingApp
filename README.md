@@ -15,47 +15,146 @@ The following are learning goals and planned architectural choices. They do not 
 - **Performance:** Learn to profile and optimize rendering, manage memory, and reduce startup and data-loading times.
 - **Trading workflows:** Explore capabilities such as market data, portfolio tracking, and order management through the planned Alpaca integration.
 
-## Planned architecture
+## Architecture
 
-The application will combine **Clean Architecture** with **feature-based code organization**. Feature-based organization groups related capabilities together; Clean Architecture defines responsibilities and dependency boundaries within those features.
+The application combines **Clean Architecture** boundaries with **feature-based code organization**. Features group code by capability, while the layers inside each feature separate business contracts, external integrations, and UI behavior.
 
-The dependency direction between application areas is:
+### Application areas
 
 ```text
-app → features → shared
+src/
+├── app/
+│   ├── config/
+│   ├── dependencies/
+│   └── navigation/
+├── features/
+│   ├── Account/
+│   ├── Auth/
+│   ├── Market/
+│   ├── Orders/
+│   └── Portfolio/
+└── shared/
+    ├── infrastructure/
+    │   └── http/
+    └── ui/
+        ├── components/
+        └── theme/
 ```
 
-The application composes features and connects their dependencies. Features use shared building blocks. Shared code does not import features or application composition code, and features do not import the application layer.
+| Area | Responsibility |
+| --- | --- |
+| `app/config` | Read and validate configuration for external services. |
+| `app/dependencies` | Create concrete clients and repositories, configure credentials and base URLs, and connect dependencies. |
+| `app/navigation` | Compose feature routes, authentication guards, and the main tab navigator. |
+| `features` | Group code by capability. Each feature owns its domain, data, and presentation layers as needed. |
+| `shared/infrastructure` | Provide reusable technical implementations and abstractions, such as the HTTP client and HTTP errors. |
+| `shared/ui` | Provide reusable components, forms, theme tokens, and visual variants used across features. |
 
-Each feature will separate:
+The application entry point, `src/index.tsx`, composes providers and supplies application dependencies to features. Feature-specific behavior stays within its feature; shared code has no knowledge of individual features or application composition.
 
-- **Domain:** Application-owned models, business rules, use cases, and repository interfaces, independent of React Native and Alpaca.
-- **Data:** API access, Alpaca request and response DTOs, mappers, and repository implementations that fulfill domain interfaces.
-- **Presentation:** Screens, reusable UI components, hooks, and state management that expose use cases to the user.
+### Layers inside a feature
 
-Domain logic will remain independent of presentation and data implementations. Dependencies will be connected at the application composition boundary. Shared code will be extracted when it is useful across features.
+The following is a folder convention. Create folders when a feature needs them; empty folders are not required. For example, Account currently has domain and data layers, while its presentation queries are still pending.
+
+```text
+features/<Feature>/
+├── domain/
+│   ├── models/
+│   ├── repositories/
+│   └── useCases/
+├── data/
+│   ├── dtos/
+│   ├── mappers/
+│   └── repositories/
+└── presentation/
+    ├── screens/
+    ├── containers/
+    ├── components/
+    ├── hooks/
+    ├── context/
+    ├── queries/
+    ├── mutations/
+    └── navigation/
+```
+
+| Layer / folder | Responsibility |
+| --- | --- |
+| `domain/models` | Application-owned data structures, such as `Account`, independent of API payload formats. |
+| `domain/repositories` | Interfaces describing the data operations the feature needs, such as `AccountRepository`. |
+| `domain/useCases` | Business operations and rules that coordinate domain behavior when needed. No dedicated use cases have been introduced yet. |
+| `data/dtos` | External API request and response structures, preserving provider field names and types. |
+| `data/mappers` | Convert external data into domain models and application input into request DTOs where needed. Validate and normalize mapped values. |
+| `data/repositories` | Implement domain repository interfaces using injected HTTP clients or SDKs. |
+| `presentation/screens` | Screen entry points rendered by navigation. |
+| `presentation/containers` | Coordinate UI, asynchronous actions, loading states, and errors. |
+| `presentation/components` | UI components specific to the feature. |
+| `presentation/hooks` | Reusable React logic specific to the feature. |
+| `presentation/context` | Providers and hooks that expose state and actions to a component tree. |
+| `presentation/queries` | TanStack Query options for retrieving and caching server data. |
+| `presentation/mutations` | TanStack Query mutation options for asynchronous actions. |
+| `presentation/navigation` | Feature-owned routes and screen-specific options. |
+
+### Dependency direction
+
+Arrows mean **imports or depends on**, rather than the order in which functions execute:
+
+```text
+Between application areas:
+app → features → shared
+app → shared
+
+Inside a feature:
+presentation → domain
+data → domain
+presentation → shared/ui
+data → shared/infrastructure
+```
+
+- **App** knows the concrete implementations and connects them at the composition boundary.
+- **Presentation** depends on domain contracts and receives dependencies through arguments or props. It does not import concrete data implementations or `app` modules.
+- **Data** implements domain contracts and uses shared infrastructure. It does not import presentation or application composition code.
+- **Domain** stays independent of data, presentation, React Native, SDKs, HTTP, and styling.
+- **Shared** does not import features or app modules.
+
+For example, `app/dependencies/account.ts` creates an `AlpacaAccountRepository` with a configured HTTP client and exports it as `AccountRepository`. Presentation can accept that interface while the app supplies the concrete instance. Receiving an object from the app does not create an import dependency back to the app.
+
+### Design patterns used
+
+Clean Architecture describes the dependency boundaries, and feature-based organization describes how capabilities are grouped. The following patterns support that architecture:
+
+| Pattern | Purpose | Current example |
+| --- | --- | --- |
+| **Repository** | Define data operations independently of their implementation. | `AccountRepository` / `AlpacaAccountRepository` and `AuthRepository` / `Auth0AuthRepository`. |
+| **Dependency Injection** | Supply dependencies from outside a class or component. | HTTP client injected into `AlpacaAccountRepository`; repository passed to `AuthProvider` through props. |
+| **Adapter** | Make an external library satisfy an application interface. | `AxiosHttpRequest` wraps Axios; `Auth0AuthRepository` wraps the Auth0 SDK. |
+| **DTO and Mapper** | Separate external payload formats from application models. | `AlpacaAccountDto` is converted into `Account` by `mapAlpacaAccount`. |
+| **Provider / Context** | Share state and actions through a React component tree. | `AuthProvider` and `useAuth`. |
+| **Container Component** | Coordinate presentation behavior and asynchronous actions. | `LoginContainer` connects authentication actions to loading state and UI. |
+| **Composition Root** | Centralize creation and wiring of dependencies. | `app/dependencies` constructs clients and repositories; `src/index.tsx` supplies providers. |
 
 ### Alpaca DTOs and mapping
 
-Alpaca payloads will be represented by explicit **Data Transfer Objects (DTOs)** in the data layer. Mappers will convert response DTOs into domain models and convert application input into request DTOs where needed.
+The account integration represents Alpaca responses with `AlpacaAccountDto` in the data layer. `mapAlpacaAccount` converts the response into the domain's `Account` model, including monetary strings into finite numbers. Invalid monetary values cause an error identifying the affected field.
 
-This boundary will keep API-specific field names and response formats out of business logic and UI components, while providing a dedicated place to validate and normalize external data.
+This boundary keeps API-specific field names and response formats out of business logic and UI components. Mappers are stateless functions. Money formatting belongs in the UI; the shared formatter is still planned.
 
-### Planned authentication
+`AlpacaAccountRepository` retrieves the account through the injected HTTP abstraction and returns the mapped model. Its authenticated client and repository instance are wired in `app/dependencies`. Account query options and screen integration are still pending.
 
-The application will use **OAuth 2.0 Authorization Code Flow with PKCE (Proof Key for Code Exchange)** as its authentication and authorization approach on Android and iOS. This flow is a planned implementation goal.
+### Authentication
 
-### Planned navigation and feature ownership
+Authentication is integrated through the Auth0 native SDK using **OAuth 2.0 Authorization Code Flow with PKCE (Proof Key for Code Exchange)**. `Auth0AuthRepository` implements the domain contract, while `AuthProvider` exposes session restoration, sign-in, sign-out, and session status to presentation code. `app/dependencies` creates the configured SDK and repository instances.
 
-Navigation will use **React Navigation's static API**. The application layer will compose feature routes and apply authentication guards:
+### Navigation and feature ownership
 
-- **Public group:** Login and Register only, available when signed out.
+Navigation uses **React Navigation's static API**. The application layer composes feature routes and applies authentication guards:
+
+- **Public group:** The login screen, whose action opens Auth0's hosted login/sign-up flow, available when signed out.
 - **Private group:** A bottom tab navigator with Market, Orders, and Portfolio, available when signed in.
-- **Session restoration:** A loading view will appear before navigation mounts while authentication state is being restored.
+- **Session restoration:** A loading view appears before navigation mounts while authentication state is being restored.
 
-Authentication hooks will read session status from a presentation provider. When that status changes, the root navigator will conditionally expose the appropriate group and remove the previous group's navigation history. The navigator will consume authentication state without importing the Auth0 SDK directly.
+Authentication hooks read session status from the presentation provider. When that status changes, the root navigator conditionally exposes the appropriate group. The navigator consumes authentication state without importing the Auth0 SDK directly.
 
-The planned structure is:
+The navigation structure is:
 
 ```text
 src/
@@ -69,21 +168,17 @@ src/
     Portfolio/presentation/navigation/routes.ts
 ```
 
-Each feature will own its screen route definitions and screen-specific options under `presentation/navigation`. The root navigator and bottom tab composition will live in `app/navigation` because they determine which features the application includes and how users access them. A feature will gain its own nested navigator only when it needs independent navigation history or behavior.
+Each feature owns its screen route definitions and screen-specific options under `presentation/navigation`. The root navigator and bottom tab composition live in `app/navigation` because they determine which features the application includes and how users access them. Add a feature-owned nested navigator when independent navigation history or behavior is needed.
 
-At the composition level, dependencies will flow from **app to features to shared**. Shared code will remain independent of feature implementations. Reusable navigation UI, such as headers and tab icons, may live in `shared/ui`; the root navigator will not. Domain and data layers will remain independent of navigation.
-
-Presentation code will be split into containers, focused UI components, and hooks. Containers will coordinate screens, while hooks will connect to domain use cases and use TanStack Query for server state. Presentation will not import concrete data-layer implementations.
+Reusable navigation UI, such as tab icons, can use `shared/ui`. Domain and data layers stay independent of navigation.
 
 ### Shared design system with Shopify Restyle
 
-The application will use **Shopify Restyle** as the foundation for consistent styling across Android and iOS. The design system will include:
+The application uses **Shopify Restyle** as the foundation for consistent styling across Android and iOS. The shared design system includes:
 
 - A central theme defining design tokens for colors, spacing, typography, border radii, and other shared visual values.
-- Reusable UI components such as text, buttons, inputs, and cards built around the shared theme.
+- Reusable UI components such as `Box`, `Text`, `Button`, and `Input` built around the shared theme.
 - Defined component variants and states to keep appearance and behavior consistent across screens.
 - Screens composed from shared tokens and components to preserve the application's design as new features are added.
 
-The theme and reusable UI components will live in a shared presentation area accessible to all features. Feature-specific UI will remain within its feature and follow the same design system. Domain and data layers will remain independent of styling.
-
-Shopify Restyle is a planned choice; the theme and component library have not yet been implemented. Additional library choices will be documented as the corresponding features are developed.
+The theme and reusable UI components live in `shared/ui`, accessible to all features. Feature-specific UI stays within its feature and follows the same design system. Domain and data layers stay independent of styling.
