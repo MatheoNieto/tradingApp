@@ -5,5 +5,7 @@ commit-msg:
 pre-commit:
   parallel: true
   commands:
+    validate-eslint:
+      run: yarn lint
     validate-unused-code:
       run: yarn fallow dead-code --fail-on-issues

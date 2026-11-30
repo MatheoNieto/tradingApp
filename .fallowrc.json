@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": [
-    "index.js"
-  ],
+  "entry": ["index.js"],
   "ignoreDependencies": [
     "@env",
     "@typescript/native",
-    "react-native-dotenv"
+    "react-native-dotenv",
+    "dotenv",
+    "cz-customizable"
   ],
   "rules": {
     "unused-files": "error",

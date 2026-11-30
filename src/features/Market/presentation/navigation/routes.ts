@@ -1,3 +1,11 @@
-import { MarketListScreen } from '@features/Market/presentation/screens';
+import {
+  AssetDetailsScreen,
+  AssetsListScreen,
+  MarketListScreen,
+} from '@features/Market/presentation/screens';
 
-export const marketScreens = { Market: MarketListScreen };
+export const marketScreens = {
+  Market: MarketListScreen,
+  Assets: AssetsListScreen,
+  AssetDetail: AssetDetailsScreen,
+};
