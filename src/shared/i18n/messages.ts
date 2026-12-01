@@ -22,6 +22,8 @@ export const messages = {
     detailsPlaceholder: 'AssetsDetailsScreen user',
   },
   market: {
+    historyLoadError: 'Unable to load price history.',
+    historyEmpty: 'No price history available.',
     placeholder: 'MarketListScreen user',
   },
   orders: {

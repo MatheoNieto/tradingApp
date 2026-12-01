@@ -118,6 +118,13 @@ data → shared/infrastructure
 
 For example, `app/dependencies/account.ts` creates an `AlpacaAccountRepository` with a configured HTTP client and exports it as `AccountRepository`. Presentation can accept that interface while the app supplies the concrete instance. Receiving an object from the app does not create an import dependency back to the app.
 
+Configuration follows the same direction. Neither features nor shared code may import configuration from `app/config`. Choose its owner according to how it is used:
+
+- Keep application-specific configuration in `app` and inject the values into the feature or shared service that needs them. For example, the app supplies API credentials and base URLs when constructing HTTP clients.
+- Keep reusable defaults in `shared` when they belong to a shared utility, such as default currency, locale, or date formatting settings. Features and app code can then use that utility directly.
+
+Moving defaults into `shared` transfers ownership of those values to `shared`; it does not allow shared code to read them from `app`. A shared formatter that accepts options also remains independent of `app`, even when the app supplies those options.
+
 ### Design patterns used
 
 Clean Architecture describes the dependency boundaries, and feature-based organization describes how capabilities are grouped. The following patterns support that architecture:

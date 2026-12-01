@@ -5,6 +5,7 @@ import {
   AssetsListScreen,
 } from '@features/Market/presentation/screens';
 import { messages } from '@shared/i18n/messages';
+import type { MoneyFormatOptions } from '@shared/ui/utils/formatMoney';
 
 export type MarketStackParamList = {
   AssetsList: undefined;
@@ -13,7 +14,13 @@ export type MarketStackParamList = {
 
 const Stack = createNativeStackNavigator<MarketStackParamList>();
 
-export function MarketStack({ repository }: { repository: MarketRepository }) {
+export function MarketStack({
+  repository,
+  moneyOptions,
+}: {
+  repository: MarketRepository;
+  moneyOptions: MoneyFormatOptions;
+}) {
   return (
     <Stack.Navigator initialRouteName="AssetsList">
       <Stack.Screen
@@ -27,7 +34,11 @@ export function MarketStack({ repository }: { repository: MarketRepository }) {
         options={({ route }) => ({ title: route.params.symbol })}
       >
         {({ route }) => (
-          <AssetDetailsScreen route={route} repository={repository} />
+          <AssetDetailsScreen
+            route={route}
+            repository={repository}
+            moneyOptions={moneyOptions}
+          />
         )}
       </Stack.Screen>
     </Stack.Navigator>
