@@ -15,7 +15,7 @@ export class AlpacaMarketRepository implements MarketRepository {
 
   async getAssets(): Promise<AssetSummary[]> {
     const params = {
-      assets_class: 'us_equity',
+      asset_class: 'us_equity',
       status: 'active',
     } satisfies AlpacaAssetFilterDto;
 
@@ -25,7 +25,9 @@ export class AlpacaMarketRepository implements MarketRepository {
       url: '/v2/assets',
     });
 
-    return response.data.map(itemDto => mapAlpacaAssetSummary(itemDto));
+    return response.data
+      .filter(item => item.tradable)
+      .map(itemDto => mapAlpacaAssetSummary(itemDto));
   }
 
   async getAsset(id: string): Promise<Asset> {

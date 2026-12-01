@@ -15,6 +15,7 @@ import { authScreens } from '@features/Auth/presentation/navigation/routes';
 import { Box, theme } from '@shared/ui';
 import { fontFamilies } from '@shared/ui/theme/typography';
 import { PrivateTabs } from '@app/navigation/PrivateTabs';
+import { messages } from '@shared/i18n/messages';
 
 const RootStack = createNativeStackNavigator({
   groups: {
@@ -69,7 +70,7 @@ export function RootNavigator() {
         backgroundColor="background"
       >
         <ActivityIndicator
-          accessibilityLabel="Restoring session"
+          accessibilityLabel={messages.auth.restoringSession}
           color={theme.colors.primary}
         />
       </Box>

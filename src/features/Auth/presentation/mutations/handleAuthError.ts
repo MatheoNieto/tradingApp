@@ -1,5 +1,6 @@
 import { Alert } from 'react-native';
 import { WebAuthError, WebAuthErrorCodes } from 'react-native-auth0';
+import { messages } from '@shared/i18n/messages';
 
 export const handleAuthError = (error: Error) => {
   if (
@@ -9,5 +10,5 @@ export const handleAuthError = (error: Error) => {
     return;
   }
 
-  Alert.alert('Authentication failed', 'Please try again.');
+  Alert.alert(messages.auth.errorTitle, messages.auth.errorMessage);
 };

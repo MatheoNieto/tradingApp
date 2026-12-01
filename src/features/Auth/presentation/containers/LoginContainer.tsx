@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useAuth } from '@features/Auth/presentation/context/AuthProvider';
 import { signInOptions } from '@features/Auth/presentation/mutations/signInOptions';
 import { handleAuthError } from '@features/Auth/presentation/mutations/handleAuthError';
+import { messages } from '@shared/i18n/messages';
 
 export const LoginContainer = () => {
   const { signIn } = useAuth();
@@ -20,7 +21,7 @@ export const LoginContainer = () => {
       gap="md"
     >
       <Button disabled={login.isPending} onPress={() => login.mutate()}>
-        {login.isPending ? 'Loading…' : 'Log in/Create account'}
+        {login.isPending ? messages.common.loading : messages.auth.signIn}
       </Button>
     </Box>
   );

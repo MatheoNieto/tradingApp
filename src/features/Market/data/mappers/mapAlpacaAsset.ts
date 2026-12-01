@@ -11,7 +11,6 @@ export function mapAlpacaAsset(dto: AlpacaAssetDto): Asset {
     name: dto.name,
     shortable: dto.shortable,
     symbol: dto.symbol,
-    tradable: dto.tradable,
   };
 }
 
@@ -19,5 +18,7 @@ export function mapAlpacaAssetSummary(dto: AlpacaAssetDto): AssetSummary {
   return {
     id: dto.id,
     name: dto.name,
+    exchange: dto.exchange,
+    symbol: dto.symbol,
   };
 }

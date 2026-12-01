@@ -3,16 +3,25 @@ import { marketScreens } from '@features/Market/presentation/navigation/routes';
 import { orderScreens } from '@features/Orders/presentation/navigation/routes';
 import { portfolioScreens } from '@features/Portfolio/presentation/navigation/routes';
 import { Icon, type IconProps } from '@shared/ui';
+import { marketRepository } from '@app/dependencies/market';
+import { messages } from '@shared/i18n/messages';
+
+function AssetsScreen() {
+  return <marketScreens.Assets repository={marketRepository} />;
+}
+
+const tabTitles: Record<string, string> = messages.navigation;
 
 const iconNames: Record<string, IconProps['name']> = {
-  Market: 'chart-line',
+  Assets: 'format-list-bulleted',
   Orders: 'clipboard-list-outline',
   Portfolio: 'briefcase-outline',
 };
 
 export const PrivateTabs = createBottomTabNavigator({
-  initialRouteName: 'Market',
+  initialRouteName: 'Assets',
   screenOptions: ({ route }) => ({
+    title: tabTitles[route.name],
     tabBarIcon: ({ focused, size }) => (
       <Icon
         name={iconNames[route.name]}
@@ -22,7 +31,7 @@ export const PrivateTabs = createBottomTabNavigator({
     ),
   }),
   screens: {
-    ...marketScreens,
+    Assets: AssetsScreen,
     ...orderScreens,
     ...portfolioScreens,
   },

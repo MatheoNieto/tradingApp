@@ -1,12 +1,12 @@
-import { Box, Text } from '@shared/ui';
-import React from 'react';
+import type { MarketRepository } from '@features/Market/domain/repositories/MarketRepository';
+import AssetsListContainer from '../containers/AssetsList';
 
-const AssetsListScreen = () => {
-  return (
-    <Box>
-      <Text>AssetsListScreen user</Text>
-    </Box>
-  );
+const AssetsListScreen = ({
+  repository,
+}: {
+  repository: MarketRepository;
+}) => {
+  return <AssetsListContainer repository={repository} />;
 };
 
 export default AssetsListScreen;

@@ -4,6 +4,5 @@ export interface Asset {
   exchange: string;
   symbol: string;
   shortable: boolean;
-  tradable: boolean;
   fractionable: boolean;
 }
