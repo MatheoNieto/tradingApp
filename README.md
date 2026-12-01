@@ -132,6 +132,31 @@ Clean Architecture describes the dependency boundaries, and feature-based organi
 | **Container Component** | Coordinate presentation behavior and asynchronous actions. | `LoginContainer` connects authentication actions to loading state and UI. |
 | **Composition Root** | Centralize creation and wiring of dependencies. | `app/dependencies` constructs clients and repositories; `src/index.tsx` supplies providers. |
 
+### When to use interfaces and types
+
+Use `interface` for object contracts: domain models, repository contracts, request parameters, and API DTOs. This makes named object structures easy to recognize and allows related contracts to extend one another with `extends`.
+
+```ts
+interface StockHistoryPoint {
+  x: number;
+  y: number;
+}
+
+interface MarketRepository {
+  getHistory(request: StockHistoryRequest): Promise<StockHistoryPoint[]>;
+}
+```
+
+Use `type` for unions, combinations, and types derived from existing definitions. Type aliases can express alternatives and transformations that interfaces cannot directly represent.
+
+```ts
+type SortOrder = 'asc' | 'desc';
+
+type AlpacaBar = AlpacaHistoricalBarsDto['bars'][number];
+```
+
+Use `interface` to describe the fields or methods an object must provide. Use `type` to express allowed alternatives or derive a type from another definition.
+
 ### Alpaca DTOs and mapping
 
 The account integration represents Alpaca responses with `AlpacaAccountDto` in the data layer. `mapAlpacaAccount` converts the response into the domain's `Account` model, including monetary strings into finite numbers. Invalid monetary values cause an error identifying the affected field.

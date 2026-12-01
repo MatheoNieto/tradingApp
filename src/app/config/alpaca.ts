@@ -2,7 +2,7 @@ import {
   ALPACA_KEY,
   ALPACA_SECRET,
   PAPER_API_ALPACA,
-  ALPACA_MARKET_DATA_URL,
+  MARKET_API_ALPACA,
   ALPACA_STREAM_URL,
 } from '@env';
 
@@ -12,7 +12,7 @@ if (!ALPACA_KEY?.trim() || !ALPACA_SECRET?.trim()) {
 
 if (
   !PAPER_API_ALPACA?.trim() ||
-  !ALPACA_MARKET_DATA_URL?.trim() ||
+  !MARKET_API_ALPACA?.trim() ||
   !ALPACA_STREAM_URL?.trim()
 ) {
   throw new Error('Alpaca API endpoints are required');
@@ -22,6 +22,6 @@ export const alpacaConfig = {
   apiKeyId: ALPACA_KEY,
   apiSecretKey: ALPACA_SECRET,
   baseUrl: PAPER_API_ALPACA,
-  marketDataUrl: ALPACA_MARKET_DATA_URL,
+  marketDataUrl: MARKET_API_ALPACA,
   streamUrl: ALPACA_STREAM_URL,
 };

@@ -11,3 +11,11 @@ export const alpacaHttpRequest: HttpRequest = new AxiosHttpRequest({
     'APCA-API-SECRET-KEY': alpacaConfig.apiSecretKey,
   },
 });
+
+export const alpacaMarketDataHttpRequest: HttpRequest = new AxiosHttpRequest({
+  baseURL: alpacaConfig.marketDataUrl,
+  headers: {
+    'APCA-API-KEY-ID': alpacaConfig.apiKeyId,
+    'APCA-API-SECRET-KEY': alpacaConfig.apiSecretKey,
+  },
+});

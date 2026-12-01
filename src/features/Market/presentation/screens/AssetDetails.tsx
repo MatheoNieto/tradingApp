@@ -20,7 +20,7 @@ const AssetDetailsScreen = ({ route, repository }: AssetDetailsScreenProps) => {
   if (isError) return <Text>{messages.assets.loadError}</Text>;
 
   return (
-    <Box>
+    <Box p="md">
       <Text>
         ({data.symbol}) {data.name}
       </Text>
