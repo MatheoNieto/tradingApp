@@ -7,8 +7,8 @@ export const assetsOptions = (repository: MarketRepository) =>
     queryFn: () => repository.getAssets(),
   });
 
-export const assetOptions = (repository: MarketRepository, id: string) =>
+export const assetOptions = (repository: MarketRepository, symbol: string) =>
   queryOptions({
-    queryKey: ['asset', id],
-    queryFn: () => repository.getAsset(id),
+    queryKey: ['asset', symbol],
+    queryFn: () => repository.getAsset(symbol),
   });

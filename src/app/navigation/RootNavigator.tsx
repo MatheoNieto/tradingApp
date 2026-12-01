@@ -26,7 +26,9 @@ const RootStack = createNativeStackNavigator({
     Private: {
       if: useIsSignedIn,
       screenOptions: { headerShown: false },
-      screens: { Main: PrivateTabs },
+      screens: {
+        Main: PrivateTabs,
+      },
     },
   },
 });

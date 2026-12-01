@@ -30,10 +30,10 @@ export class AlpacaMarketRepository implements MarketRepository {
       .map(itemDto => mapAlpacaAssetSummary(itemDto));
   }
 
-  async getAsset(id: string): Promise<Asset> {
+  async getAsset(symbol: string): Promise<Asset> {
     const response = await this.client.request<AlpacaAssetDto>({
       method: 'GET',
-      url: `/v2/assets/${id}`,
+      url: `/v2/assets/${symbol}`,
     });
 
     return mapAlpacaAsset(response.data);

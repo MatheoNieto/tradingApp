@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { marketScreens } from '@features/Market/presentation/navigation/routes';
+import { MarketStack } from '@features/Market/presentation/navigation/MarketStack';
 import { orderScreens } from '@features/Orders/presentation/navigation/routes';
 import { portfolioScreens } from '@features/Portfolio/presentation/navigation/routes';
 import { Icon, type IconProps } from '@shared/ui';
@@ -7,7 +7,7 @@ import { marketRepository } from '@app/dependencies/market';
 import { messages } from '@shared/i18n/messages';
 
 function AssetsScreen() {
-  return <marketScreens.Assets repository={marketRepository} />;
+  return <MarketStack repository={marketRepository} />;
 }
 
 const tabTitles: Record<string, string> = messages.navigation;
@@ -31,7 +31,10 @@ export const PrivateTabs = createBottomTabNavigator({
     ),
   }),
   screens: {
-    Assets: AssetsScreen,
+    Assets: {
+      screen: AssetsScreen,
+      options: { headerShown: false },
+    },
     ...orderScreens,
     ...portfolioScreens,
   },
