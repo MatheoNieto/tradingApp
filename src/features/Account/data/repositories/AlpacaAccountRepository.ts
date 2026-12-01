@@ -1,8 +1,9 @@
 import type { AlpacaAccountDto } from '@features/Account/data/dtos/AlpacaAccountDto';
-import { mapAlpacaAccount } from '@features/Account/data/mappers/mapAlpacaAccount';
 import type { Account } from '@features/Account/domain/models/Account';
 import type { AccountRepository } from '@features/Account/domain/repositories/AccountRepository';
 import type { HttpRequest } from '@shared/infrastructure/http/HttpRequest';
+
+import { mapAlpacaAccount } from '@features/Account/data/mappers/mapAlpacaAccount';
 
 export class AlpacaAccountRepository implements AccountRepository {
   constructor(private readonly client: HttpRequest) {}

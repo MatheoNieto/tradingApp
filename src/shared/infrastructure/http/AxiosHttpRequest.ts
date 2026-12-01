@@ -1,11 +1,12 @@
-import axios, { type AxiosInstance } from 'axios';
-import { HttpError } from '@shared/infrastructure/http/HttpError';
 import type {
   HttpClientConfig,
   HttpRequest,
   HttpRequestOptions,
   HttpResponse,
 } from '@shared/infrastructure/http/HttpRequest';
+
+import { HttpError } from '@shared/infrastructure/http/HttpError';
+import axios, { type AxiosInstance } from 'axios';
 
 export class AxiosHttpRequest implements HttpRequest {
   private readonly client: AxiosInstance;
@@ -17,12 +18,12 @@ export class AxiosHttpRequest implements HttpRequest {
   async request<T>(options: HttpRequestOptions): Promise<HttpResponse<T>> {
     try {
       const response = await this.client.request<T>({
-        method: options.method,
-        url: options.url,
-        params: options.params,
-        headers: options.headers,
         data: options.body,
+        headers: options.headers,
+        method: options.method,
+        params: options.params,
         signal: options.signal,
+        url: options.url,
       });
 
       return { data: response.data, status: response.status };
