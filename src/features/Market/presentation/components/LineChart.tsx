@@ -28,13 +28,13 @@ const LineChart: React.FC<Props> = ({ data, moneyOptions }) => {
                 {
                   data,
                   activePointConfig: {
-                    color: 'black',
+                    color: '#245BDB',
                     showVerticalLine: true,
                   },
-                  lineColor: 'pink',
+                  lineColor: '#245BDB',
                   curve: 'linear',
                   endPointConfig: {
-                    color: 'pink',
+                    color: '#245BDB',
                     radius: 5,
                     animated: true,
                   },
@@ -45,7 +45,7 @@ const LineChart: React.FC<Props> = ({ data, moneyOptions }) => {
                     return (
                       <Box
                         style={{
-                          backgroundColor: 'pink',
+                          backgroundColor: '#245BDB',
                           padding: 10,
                           borderRadius: 10,
                         }}
