@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { marketHistoryOptions } from '../queries/marketHistoryOptions';
 import { useQuery } from '@tanstack/react-query';
 import { assetOptions } from '../queries/assetsOptions';
@@ -7,6 +7,8 @@ import { Box } from '@shared/ui/components/Box';
 import { messages } from '@shared/i18n/messages';
 import { Text } from '@shared/ui';
 import LineChart from '../components/LineChart';
+import HistoryRangeSelector from '../components/HistoryRangeSelector';
+import { useHistoryRange } from '../hooks/useHistoryRange';
 import type { MoneyFormatOptions } from '@shared/ui/utils/formatMoney';
 
 type Props = {
@@ -20,12 +22,7 @@ const AssetDetailsContainer: React.FC<Props> = ({
   symbol,
   moneyOptions,
 }) => {
-  const [range] = useState(() => {
-    // Keep the range outside the restricted recent SIP data window.
-    const end = new Date(Date.now() - 16 * 60 * 1000);
-    const start = new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
-    return { start: start.toISOString(), end: end.toISOString() };
-  });
+  const { selectedRange, setSelectedRange, range } = useHistoryRange();
   const { data, isPending, isError } = useQuery(
     assetOptions(repository, symbol),
   );
@@ -42,10 +39,7 @@ const AssetDetailsContainer: React.FC<Props> = ({
   if (isError) return <Text>{messages.assets.loadError}</Text>;
 
   return (
-    <Box p="md">
-      <Text>
-        ({data.symbol}) {data.name}
-      </Text>
+    <>
       {isMarketHistoryPending ? (
         <Text>{messages.common.loading}</Text>
       ) : isMarketHistoryError ? (
@@ -55,7 +49,17 @@ const AssetDetailsContainer: React.FC<Props> = ({
       ) : (
         <LineChart data={marketHistoryData} moneyOptions={moneyOptions} />
       )}
-    </Box>
+      <Box p="md">
+        <HistoryRangeSelector
+          value={selectedRange}
+          onChange={setSelectedRange}
+        />
+
+        <Text>
+          ({data.symbol}) {data.name}
+        </Text>
+      </Box>
+    </>
   );
 };
 
